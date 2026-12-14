@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite-precision constants of polynomial Frobenius lifts}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\dlog}{\operatorname{dlog}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\PP}[1]{K^{\times p^{#1}}}
+\title{Finite-precision constants of polynomial Frobenius lifts}
+\author{Manuscript for review}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(\Phi\) be a polynomial Frobenius lift over \(\mathbb Z_p\) in \(d\) variables. We study the nonzero reductions \(S_k\) of solutions of \(\Phi(F)\equiv F^p\pmod{p^k}\) in the localization at \((p)\), with residue field \(K\). We prove a power-reflection law \(S_{k+1}\cap K^{\times p}=S_k^p\). Together with the divided Frobenius on logarithmic differentials, it controls all torsion layers of \(S_k/K^{\times p^{k-1}}\) and bounds their rank by \(d\). For diagonal lifts \(X_i\mapsto X_i^p+p^{m_i}X_i\), with \(m_i\ge2\) or \(m_i=\infty\), we compute every layer and realize independently prescribed finite or infinite cyclic lengths. We also prove polynomial descent and recover an explicit normal form for the standard lift.
+\end{abstract}
+\noindent\textbf{Keywords:} Frobenius lift, \(p\)-derivation, logarithmic differential, torsion filtration.
+
+\section{Introduction}
+A Frobenius lift \(\Phi\) on a \(p\)-torsion-free ring determines a \(p\)-derivation \(\delta(F)=(\Phi(F)-F^p)/p\) \cite{buium}. On \(\mathbb Z_p\), the standard lift fixes coefficients, so this agrees on integers with \((n-n^p)/p\). For a perfect residue ring, the familiar Witt-vector construction supplies multiplicative Teichmüller representatives \cite[Section 2.2]{kedlaya}. Polynomial residue rings are not perfect: an element that has such a representative in a perfect enlargement need not have one in the original ring. Moreover, even at a fixed residue ring, a change of Frobenius lift changes which reductions survive to higher precision.
+
+We work directly with the original ring and organize the solutions into a tower of finite groups. The mod-\(p^2\) input is the classical divided Frobenius on differentials, of the form \(f^{p-1}df+dg\) \cite[Section 3.2]{awz}; we do not claim that construction as new. The additional results here are a determinant test for the first layer, the all-precision reflection law, the consequent identification of the torsion layers, and the exact computation of those layers for a family in which every cyclic length is prescribed by a coefficient of the lift. The final section compares these statements with the standard multiplicative lift and specifies the scope of the companion Lean proofs.
+
+\section{The local lifting problem}
+Fix a prime \(p\), an integer \(d\ge1\), and write \(X=(X_1,\ldots,X_d)\). Set
+\[
+ A=\Zp[X],\qquad R=A_{(p)},\qquad K=R/pR=\Fp(X).
+\]
+A polynomial lift fixes \(\Zp\) and has \(\Phi(X_i)=X_i^p+pB_i(X)\) with \(B_i\in A\). It extends to \(R\), since modulo \(p\) it raises every nonzero denominator to its \(p\)-th power. For \(k\ge1\), let
+\[
+ S_k=\{f\in K^\times: \text{some }F\in R^\times,\ \bar F=f,\ 
+                          \Phi(F)\equiv F^p\pmod{p^k}\}.
+\]
+Bars denote reduction modulo \(p\). Products and inverses show that each \(S_k\) is a subgroup; \(S_1=K^\times\), and \(S_{k+1}\subseteq S_k\).
+
+\begin{lemma}[Precision and obstruction]\label{lem:precision}
+If \(F\equiv G\pmod{p^j}\) with \(j\ge1\), then \(F^p\equiv G^p\pmod{p^{j+1}}\). There is at most one solution modulo \(p^k\) with a given reduction. If \(U\) solves at precision \(k\), its class lifts to precision \(k+1\) if and only if
+\[
+ e_U=\overline{(\Phi(U)-U^p)/p^k}
+\]
+belongs to \(K^p\). The correction is the unique class \(p^k V\bmod p^{k+1}\) with \(\bar V^p=-e_U\).
+\end{lemma}
+\begin{proof}
+The first assertion follows by expanding \((G+p^j W)^p\): intermediate binomial coefficients are divisible by \(p\), and \(jp\ge j+1\). If two solutions at precision \(k\) agree modulo \(p^j\), \(j<k\), then the difference of their Frobenius images is zero modulo \(p^{j+1}\). After division by \(p^j\), injectivity of Frobenius on \(K\) implies that the original difference is zero modulo \(p^{j+1}\). Finally,
+\[
+ \Phi(U+p^k V)-(U+p^k V)^p
+ \equiv \Phi(U)-U^p+p^k\Phi(V)\pmod{p^{k+1}},
+\]
+which gives the assertion.
+\end{proof}
+
+\begin{proposition}[Polynomial descent]\label{prop:descent}
+For \(0\ne f\in\Fp[X]\), membership in \(S_k\) is equivalent to having a solution in \(A\) at precision \(k\). The zero reduction has just the zero solution modulo \(p^k\) in either ring.
+\end{proposition}
+\begin{proof}
+Work inductively in precision, starting with a polynomial coefficient lift. By uniqueness, the obstruction of that lift must vanish after a correction in \(R\) if \(f\in S_{k+1}\). The obstruction is a polynomial modulo \(p\), and \(K^p\cap\Fp[X]=\Fp[X]^p\): write a rational \(p\)-th root in lowest terms and use unique factorization to see that its denominator is a unit. Thus the correction also has a polynomial lift. The zero assertion follows from uniqueness against the zero solution.
+\end{proof}
+
+\section{The tower and its torsion layers}
+\begin{theorem}[Power reflection]\label{thm:reflection}
+For every \(k\ge1\) and \(g\in K^\times\),
+\[
+                g^p\in S_{k+1}\quad\Longleftrightarrow\quad g\in S_k .
+\]
+Consequently \(K^{\times p^{k-1}}\subseteq S_k\) and \(S_{k+1}\cap K^{\times p}=S_k^p\).
+\end{theorem}
+\begin{proof}
+The implication from \(g\in S_k\) to \(g^p\in S_{k+1}\) is Lemma~\ref{lem:precision}, applied to \(\Phi(G)\) and \(G^p\). This also settles \(k=1\). Inductively suppose \(k\ge2\) and \(g^p\in S_{k+1}\). Reflection at the previous level gives \(g\in S_{k-1}\). Choose \(G\) at that precision and put \(\Phi(G)=G^p+p^{k-1}E\). Then \(G^p\) solves at precision \(k\) and by uniqueness is the class we must lift. Expanding its defect gives
+\[
+ \overline{\frac{\Phi(G^p)-G^{p^2}}{p^k}}
+ = g^{p(p-1)}\bar E+
+ \begin{cases}
+ \bar E^2,&(p,k)=(2,2),\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Indeed the intermediate terms with index at least two have valuation at least \(k+1\), and the last term has valuation \(p(k-1)\), at least \(k+1\) except as displayed. The scalar \(g^{p(p-1)}\) is a nonzero \(p\)-th power. Thus the obstruction belongs to \(K^p\) exactly when \(\bar E\) does, which is precisely the condition for \(G\) to lift one level.
+\end{proof}
+
+Let \(Q_k=S_k/K^{\times p^{k-1}}\), with \(Q_1=0\), and let \(V_k\) be the image of \(S_k\) in \(K^\times/K^{\times p}\) for \(k\ge2\). These images are descending subspaces of \(V_2\). To bound \(V_2\), write \(T=(T_{ji})\) with
+\[
+ T_{ji}=\mathbf 1_{\{i=j\}}X_i^{p-1}+\partial_j\overline B_i.
+\]
+For \(f\in K^\times\), put \(u_j=(\partial_j f)/f\) and \(u=(u_1,\ldots,u_d)\).
+\begin{lemma}[First layer]\label{lem:first}
+The condition \(f\in S_2\) is equivalent to \(u=T u^{[p]}\), where \(u^{[p]}\) raises entries to their \(p\)-th powers. The map \(\dlog\) induces an injection of \(V_2\) into the fixed vectors of this semilinear map, and \(\dim_{\Fp}V_2\le d\).
+\end{lemma}
+\begin{proof}
+For a rational lift \(U\in R^\times\), use the chain rule on \(\Phi(U)=U(X_1^p+pB_1,\ldots,X_d^p+pB_d)\). Divide the derivative of \(\Phi(U)-U^p\) by \(p\) and reduce; denominators remain nonzero modulo \(p\). If \(E=(\Phi(U)-U^p)/p\), then
+\[
+ \partial_j\bar E=\sum_i T_{ji}(\partial_i f)^p-f^{p-1}\partial_j f .
+\]
+The kernel of all \(\partial_j\) is \(K^p\), as is seen from the \(K^p\)-basis of monomials with exponents in \(\{0,\ldots,p-1\}^d\). Lemma~\ref{lem:precision} now gives the criterion and the kernel assertion for \(\dlog\). To bound the fixed space, suppose an \(\Fp\)-independent collection of fixed vectors is \(K\)-dependent. Take a shortest nonzero \(K\)-linear relation and normalize one coefficient to \(1\). Apply \(T\) to its componentwise \(p\)-th power and subtract the original relation. Minimality forces every coefficient to equal its \(p\)-th power. The original relation was then \(\Fp\)-linear, a contradiction.
+\end{proof}
+
+\begin{proposition}[Computing the first layer]\label{prop:det}
+The polynomial \(\det T\) is nonzero. Each irreducible polynomial whose valuation on some \(f\in S_2\) is not divisible by \(p\) divides \(\det T\). Hence factoring \(\det T\) and testing linear combinations of the logarithmic derivatives of its factors computes \(V_2\).
+\end{proposition}
+\begin{proof}
+The columns of \(T\) are the coefficients of the closed forms \(\omega_i=X_i^{p-1}dX_i+d\overline B_i\). Subtract \((\prod_i X_i^{p-1})\,dX_1\wedge\cdots\wedge dX_d\) from their wedge product. Every term in the difference contains an exact factor and all remaining factors are closed, so it is exact. The coefficient of \(\prod_i X_i^{p-1}\) in an exact polynomial top form vanishes: each differentiated coefficient in a top form arises from some \(\partial_i\), which cannot produce a power \(X_i^{p-1}\) in characteristic \(p\). Therefore that monomial has coefficient \(1\) in \(\det T\).
+
+At an irreducible \(P\) with \(v_P(f)\not\equiv0\pmod p\), write \(f=P^{v_P(f)}w\) with \(w\) a unit at \(P\). The vector \(Pu\) is regular there and nonzero modulo \(P\), because at least one partial derivative of \(P\) is nonzero and has degree smaller than \(P\). Multiply \(u=Tu^{[p]}\) by \(P^p\) and reduce at \(P\). The left side reduces to zero and the right side is \(T(Pu)^{[p]}\). Since \((Pu)^{[p]}\ne0\) in the residue field, the determinant vanishes there. Finally, unique factorization gives representatives of classes in \(K^\times/K^{\times p}\) by products of irreducibles with exponents in \(\{0,\ldots,p-1\}\). The fixed-vector test is \(\Fp\)-linear in the logarithmic derivative, so after clearing denominators it is a finite linear system on the factors of \(\det T\).
+\end{proof}
+
+\begin{remark}
+For \(p=2,d=2\), take \(B_1=Y,B_2=X\). The matrix is
+\(\left(\begin{smallmatrix}X&1\\1&Y\end{smallmatrix}\right)\) and its determinant \(P=XY+1\) is irreducible. The only possible nonzero class in \(V_2\) is represented by \(P\); its logarithmic derivative is \((Y,X)/P\). The first fixed-vector equation would give \(Y(XY+1)=XY^2+X^2\), which fails. Hence \(Q_k=0\) at every precision. In contrast, for the standard lift all \(d\) directions occur at every precision.
+\end{remark}
+
+\begin{theorem}[Structure of the tower]\label{thm:tower}
+For \(k\ge2\), the groups \(Q_k\) are finite and there are exact sequences
+\[
+       0\longrightarrow Q_k\xrightarrow{[f]\mapsto[f^p]} Q_{k+1}
+        \longrightarrow V_{k+1}\longrightarrow0 .
+\]
+For \(1\le j\le k-1\), raising to \(p^{k-1-j}\) identifies \(Q_{j+1}\) with \(Q_k[p^j]\). In particular, if \(r=\dim_{\Fp}V_2\), every \(Q_k\) has \(r\) cyclic factors, and
+\[
+ |Q_k|=p^{\sum_{i=2}^k\dim V_i}\le p^{r(k-1)}\le p^{d(k-1)}.
+\]
+For \(1\le j\le k-1\), the number of cyclic factors of order at least \(p^j\) is \(\dim V_{j+1}\).
+\end{theorem}
+\begin{proof}
+The kernel of projection to \(V_{k+1}\) is precisely the image of the power map by Theorem~\ref{thm:reflection}; this map is injective by injectivity of Frobenius on \(K\). Since \(Q_2=V_2\), induction gives finiteness and the formula for the order. An element represented by \(f\) is killed by \(p^j\) exactly when \(f\in K^{\times p^{k-1-j}}\), again by injectivity of Frobenius. Repeated reflection identifies its root as an element of \(S_{j+1}\). This proves the assertion on torsion. The assertions on cyclic factors now follow from the decomposition of finite abelian \(p\)-groups: the difference between the base-\(p\) logarithms of the orders of two successive torsion subgroups counts factors of at least the larger order.
+\end{proof}
+
+\section{Diagonal lifts with prescribed lengths}
+\begin{theorem}\label{thm:diagonal}
+Choose \(m_i\in\{2,3,\ldots\}\cup\{\infty\}\), and set
+\[
+ \Phi(X_i)=X_i^p+p^{m_i}X_i,
+\]
+where the second term is omitted when \(m_i=\infty\). For every \(k\ge2\), put \(q=p^{k-1}\) and \(t_i(k)=\max(0,k-m_i)\), with \(t_i(k)=0\) for \(m_i=\infty\). Then
+\[
+ S_k=\bigcup_{\substack{0\le a_i<q\\p^{t_i(k)}\mid a_i}}
+             X^a K^{\times q},\qquad
+ Q_k\simeq\bigoplus_{i=1}^d\mathbb Z/p^{\min(k-1,m_i-1)}\mathbb Z.
+\]
+In the direct limit along the power maps of Theorem~\ref{thm:tower}, a finite \(m_i\) gives a cyclic group of order \(p^{m_i-1}\), and an infinite \(m_i\) gives the Prüfer \(p\)-group.
+\end{theorem}
+\begin{proof}
+The stipulated monomials solve at precision \(k\). Indeed,
+\[
+ \frac{\Phi(X_i)}{X_i^p}=1+p^{m_i}X_i^{1-p}
+\]
+for finite \(m_i\), and repeated precision gain gives the claim on raising to \(a_i\). Multiplying a reduction by a \(q\)-th power preserves membership in \(S_k\). The coordinate valuations distinguish all the displayed classes modulo \(K^{\times q}\). For \(k=2\), the monomials already attain the upper bound of Theorem~\ref{thm:tower}.
+
+Assume equality at precision \(k\) and take a reduction \(f\in S_{k+1}\). At precision \(k\) write \(f=X^a h^q\) as above and choose \(H\in R^\times\) lifting \(h\); \(F=X^aH^q\) solves at precision \(k\). Write
+\[
+ W=\frac{\Phi(H)-H^p}{pH^p},\qquad
+ s_i=\frac{a_i}{p^{k-m_i}}\quad(m_i\le k).
+\]
+To lift \(F\) one more step, by Lemma~\ref{lem:precision} it is necessary and sufficient that the normalized defect \(e=\overline{(\Phi(F)/F^p-1)/p^k}\) belong to \(K^p\). The normalization is harmless because its residue denominator \(f^p\) is a nonzero \(p\)-th power. Expansion gives
+\begin{equation}\label{eq:defect}
+ e=\bar W+\mathbf 1_{\{p=2\}}\bar W^2+
+        \sum_{i:m_i\le k}\bar s_i X_i^{1-p}.
+\end{equation}
+For the \(H\)-factor use \((1+pW)^q\): \(j\binom qj=q\binom{q-1}{j-1}\) gives valuation at least \(j-1-v_p(j)\) after division by \(p^k\). This is positive for \(j\ge2\) except \(p=j=2\), whose coefficient modulo \(2\) is \(q-1=1\bmod2\). For each coordinate factor, \(m_i\ge2\) ensures that the first term of \((1+p^{m_i}X_i^{1-p})^{p^{t}}\) is \(p^{m_i+t}X_i^{1-p}\) modulo \(p^{m_i+t+1}\); this follows by one binomial induction on \(t\). Raising further to \(s_i\) produces its displayed contribution. Cross terms vanish at precision \(k+1\), since the factors individually differ from \(1\) by multiples of \(p^k\).
+
+The reduction of \(W\) is the same as for the standard lift, since all \(m_i\ge2\). Put \(u_j=(\partial_j h)/h\). Differentiating \eqref{eq:defect}, or applying the chain rule from Lemma~\ref{lem:first}, yields for \(m_j\le k\)
+\[
+         0=\partial_j e=X_j^{p-1}u_j^p-u_j+\bar s_j X_j^{-p}.
+\]
+Over the field \(\Fp(X_i:i\ne j)\), the logarithmic derivative \(u_j\) has a pole of order at most one at \(X_j=0\): factor \(h=X_j^v H_0\) with \(H_0\) a local unit. Thus the first two terms have poles of order at most one and cannot cancel the last term unless \(\bar s_j=0\). In particular for \(m_j=k\) we have \(p\mid a_j\). For \(m_j<k\), \(p\mid a_j\) already holds by induction. The image \(V_{k+1}\) therefore has dimension at most \(\#\{i:m_i>k\}\), since \(f\) in \(K^\times/K^{\times p}\) is represented by \(X^a\). The exact sequence of Theorem~\ref{thm:tower} bounds the growth of \(Q_k\) by \(p^{\#\{i:m_i>k\}}\). The monomial classes at precision \(k+1\) attain this bound, proving equality and the asserted description. In these monomial coordinates the transition is exponent multiplication by \(p\), giving the direct-limit statement.
+\end{proof}
+
+\section{Polynomial forms and verification}
+\begin{corollary}\label{cor:standard}
+For the standard substitution \(\Phi(X_i)=X_i^p\), all polynomial solutions modulo \(p^k\) are zero and \(X^rH^{p^{k-1}}\), where \(0\le r_i<p^{k-1}\). Equivalently, the exponents in a nonzero reduced polynomial lie in a single coordinatewise class modulo \(q=p^{k-1}\). With a total-degree bound \(D\), the number of solutions is
+\[
+     1+\sum_{\substack{r\in\{0,\ldots,q-1\}^d\\|r|\le D}}
+     \left(p^{\binom{\lfloor(D-|r|)/q\rfloor+d}{d}}-1\right).
+\]
+\end{corollary}
+\begin{proof}
+Take all \(m_i=\infty\) in Theorem~\ref{thm:diagonal}. The rational normal form reduces to a polynomial one by unique factorization: any pole of \(h\) in \(X^r h^q\) would have negative valuation even at a coordinate divisor, since \(r_i<q\). Thus \(h\in\Fp[X]\). Coefficient lifting and Lemma~\ref{lem:precision} give the displayed canonical representative and uniqueness. For a fixed \(r\), the nonzero polynomial \(h\) has total degree bounded by \(\lfloor(D-|r|)/q\rfloor\). Count its coefficients and add the zero solution.
+\end{proof}
+
+\begin{corollary}
+For the diagonal family of Theorem~\ref{thm:diagonal}, the standard polynomial normal form and count in Corollary~\ref{cor:standard} hold with the extra restrictions \(p^{t_i(k)}\mid r_i\); only the corresponding terms of the sum remain.
+\end{corollary}
+\begin{proof}
+Use the same valuation argument, now with the restricted residues from Theorem~\ref{thm:diagonal}. A corresponding degree-bounded representative is \(X^r H^q\), since the monomial and the \(q\)-th power solve at precision \(k\). Count as before.
+\end{proof}
+
+\paragraph{Relation to earlier work.}
+The identification of the first obstruction through divided Frobenius is local and agrees with the classical description in \cite{awz,cartier}; the standard substitution also occurs in the toric monoid-ring construction of \cite[Section 2.2]{borger}. In the standard case one can embed the ring into the Witt lift of its perfection and identify the unique lift there with a Teichmüller representative \cite{kedlaya}. This explains uniqueness, but does not by itself state the subgroup filtration for a variable Frobenius lift. Theorem~\ref{thm:reflection} compares different precisions without passing to a perfect residue field; Theorem~\ref{thm:diagonal} explicitly computes the resulting lengths. The literature search for exact antecedents of these two statements is not a priority claim.
+
+\paragraph{Verification scope.}
+The companion Lean 4.24.0 files check the standard normal-form equivalence and uniqueness, an abstract one-step correction lemma, and a nonstandard example \(X\mapsto X^2+2X\) in which \(X\bmod 2\) does not lift modulo \(4\). They do not formalize the determinant criterion, power reflection, or the diagonal realization theorem. The accompanying Python script exhaustively checks six degree-bounded polynomial cases in at most two variables for \(p=2,3\) and \(k\le5\), comparing the forced correction recurrence to the predicted support classes. All cases agree. These computations count reductions, including zero, not rational quotient elements. They supplement rather than replace the proofs.
+
+\paragraph{Draft disclosure about AI use.}
+Generative AI contributed to the design of the arguments, manuscript drafting, literature discovery, internal proof review, Lean formalization, and computational checks. This working draft has not yet been reviewed and adopted by a human author.
+
+\begin{thebibliography}{9}
+\bibitem{awz}
+P. Achinger, J. Witaszek and M. Zdanowicz,
+\emph{Global Frobenius liftability I},
+J. Eur. Math. Soc. \textbf{23} (2021), 2601--2648,
+Section 3.2 and Proposition 3.2.1.
+\href{https://doi.org/10.4171/JEMS/1063}{doi:10.4171/JEMS/1063}.
+\bibitem{borger}
+J. Borger, \emph{Lambda-rings and the field with one element},
+arXiv:0906.3146. \url{https://arxiv.org/abs/0906.3146}.
+\bibitem{buium}
+A. Buium, \emph{Differential Calculus with Integers}.
+\url{https://math.unm.edu/~buium/statupdated.pdf}.
+\bibitem{cartier}
+P. Cartier, \emph{Une nouvelle op\'eration sur les formes diff\'erentielles},
+C. R. Acad. Sci. Paris \textbf{244} (1957), 426--428.
+\url{https://www.ihes.fr/wp-content/uploads/2024/09/CartierCRAS57.pdf}.
+\bibitem{kedlaya}
+K. S. Kedlaya, \emph{Prismatic cohomology},
+in \emph{Sheaves, Stacks, and Shtukas}, Section 2.2.
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/bhatt\%2B.pdf\#page=109}{Lecture notes}.
+\end{thebibliography}
+\end{document}
+

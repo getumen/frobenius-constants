@@ -1,0 +1,6 @@
+p=2, m=(inf,), degree<=6, checked=128, counts=[128, 23, 11, 8, 8]
+p=2, m=(2,), degree<=6, checked=128, counts=[128, 23, 7, 3, 2]
+p=3, m=(inf,), degree<=5, checked=729, counts=[729, 25, 13, 13]
+p=3, m=(2,), degree<=5, checked=729, counts=[729, 25, 5, 3]
+p=2, m=(2, 3), degree<=3, checked=1024, counts=[1024, 23, 7, 3, 2]
+p=2, m=(2, inf), degree<=3, checked=1024, counts=[1024, 23, 7, 5, 5]

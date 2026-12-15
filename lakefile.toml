@@ -1,6 +1,6 @@
-name = "arithmetic_jet_proof"
-version = "0.1.0"
-defaultTargets = ["ArithmeticJet"]
+name = "frobenius_constants_checks"
+version = "0.2.0"
+defaultTargets = ["ArithmeticJet", "CandidateObstruction", "CoordinateRational", "DeterminantCoefficient", "DeterminantLinearSystem", "DeterminantLog", "DeterminantNonzero", "DeterminantPrime", "DeterminantPublic", "DeterminantReconstruction", "DeterminantSpan", "DeterminantSupport", "DiagonalAssembly", "DiagonalBase", "DiagonalCyclic", "DiagonalDerivative", "DiagonalDerivatives", "DiagonalDigits", "DiagonalInduction", "DiagonalIntegration", "DiagonalNumerator", "DiagonalObstruction", "DiagonalQuotient", "DiagonalQuotientUnique", "DiagonalRealization", "DiagonalResidues", "DiagonalTransition", "DiagonalUniqueness", "FinitePrecisionChecks", "FirstLayerCriterion", "FirstLayerGeneral", "FirstLayerLift", "FirstLayerMatrix", "FirstLayerPaper", "FirstLayerQuotient", "FirstLayerRank", "FirstLayerRational", "FirstLayerSwapExample", "FirstLayerTaylor", "FullDiagonalClassification", "FullDiagonalCyclic", "FullDiagonalLimit", "FullTowerBounds", "GroupTower", "LocalizedModel", "NonstandardLift", "PaperDescent", "PaperDiagonal", "PaperDiagonalDerivative", "PaperDiagonalQuotient", "PaperObstruction", "PaperReflection", "PaperTower", "PolynomialCoefficientCount", "PolynomialDegreeBounds", "PolynomialDegreeClasses", "PolynomialDegreeRepresentatives", "PolynomialDiagonalClassification", "PolynomialLiftUniqueness", "PolynomialObstruction", "PolynomialStarsBars", "ProductDirectLimit", "PruferLimit", "RationalDiagonal", "RationalReduction", "TowerCardinality", "TowerCyclicExistence", "TowerCyclicMultiplicity", "TowerIteration", "TowerReflection"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,210 @@ rev = "v4.24.0"
 
 [[lean_lib]]
 name = "ArithmeticJet"
+
+[[lean_lib]]
+name = "CandidateObstruction"
+
+[[lean_lib]]
+name = "CoordinateRational"
+
+[[lean_lib]]
+name = "DeterminantCoefficient"
+
+[[lean_lib]]
+name = "DeterminantLinearSystem"
+
+[[lean_lib]]
+name = "DeterminantLog"
+
+[[lean_lib]]
+name = "DeterminantNonzero"
+
+[[lean_lib]]
+name = "DeterminantPrime"
+
+[[lean_lib]]
+name = "DeterminantPublic"
+
+[[lean_lib]]
+name = "DeterminantReconstruction"
+
+[[lean_lib]]
+name = "DeterminantSpan"
+
+[[lean_lib]]
+name = "DeterminantSupport"
+
+[[lean_lib]]
+name = "DiagonalAssembly"
+
+[[lean_lib]]
+name = "DiagonalBase"
+
+[[lean_lib]]
+name = "DiagonalCyclic"
+
+[[lean_lib]]
+name = "DiagonalDerivative"
+
+[[lean_lib]]
+name = "DiagonalDerivatives"
+
+[[lean_lib]]
+name = "DiagonalDigits"
+
+[[lean_lib]]
+name = "DiagonalInduction"
+
+[[lean_lib]]
+name = "DiagonalIntegration"
+
+[[lean_lib]]
+name = "DiagonalNumerator"
+
+[[lean_lib]]
+name = "DiagonalObstruction"
+
+[[lean_lib]]
+name = "DiagonalQuotient"
+
+[[lean_lib]]
+name = "DiagonalQuotientUnique"
+
+[[lean_lib]]
+name = "DiagonalRealization"
+
+[[lean_lib]]
+name = "DiagonalResidues"
+
+[[lean_lib]]
+name = "DiagonalTransition"
+
+[[lean_lib]]
+name = "DiagonalUniqueness"
+
+[[lean_lib]]
+name = "FinitePrecisionChecks"
+
+[[lean_lib]]
+name = "FirstLayerCriterion"
+
+[[lean_lib]]
+name = "FirstLayerGeneral"
+
+[[lean_lib]]
+name = "FirstLayerLift"
+
+[[lean_lib]]
+name = "FirstLayerMatrix"
+
+[[lean_lib]]
+name = "FirstLayerPaper"
+
+[[lean_lib]]
+name = "FirstLayerQuotient"
+
+[[lean_lib]]
+name = "FirstLayerRank"
+
+[[lean_lib]]
+name = "FirstLayerRational"
+
+[[lean_lib]]
+name = "FirstLayerSwapExample"
+
+[[lean_lib]]
+name = "FirstLayerTaylor"
+
+[[lean_lib]]
+name = "FullDiagonalClassification"
+
+[[lean_lib]]
+name = "FullDiagonalCyclic"
+
+[[lean_lib]]
+name = "FullDiagonalLimit"
+
+[[lean_lib]]
+name = "FullTowerBounds"
+
+[[lean_lib]]
+name = "GroupTower"
+
+[[lean_lib]]
+name = "LocalizedModel"
+
+[[lean_lib]]
+name = "NonstandardLift"
+
+[[lean_lib]]
+name = "PaperDescent"
+
+[[lean_lib]]
+name = "PaperDiagonal"
+
+[[lean_lib]]
+name = "PaperDiagonalDerivative"
+
+[[lean_lib]]
+name = "PaperDiagonalQuotient"
+
+[[lean_lib]]
+name = "PaperObstruction"
+
+[[lean_lib]]
+name = "PaperReflection"
+
+[[lean_lib]]
+name = "PaperTower"
+
+[[lean_lib]]
+name = "PolynomialCoefficientCount"
+
+[[lean_lib]]
+name = "PolynomialDegreeBounds"
+
+[[lean_lib]]
+name = "PolynomialDegreeClasses"
+
+[[lean_lib]]
+name = "PolynomialDegreeRepresentatives"
+
+[[lean_lib]]
+name = "PolynomialDiagonalClassification"
+
+[[lean_lib]]
+name = "PolynomialLiftUniqueness"
+
+[[lean_lib]]
+name = "PolynomialObstruction"
+
+[[lean_lib]]
+name = "PolynomialStarsBars"
+
+[[lean_lib]]
+name = "ProductDirectLimit"
+
+[[lean_lib]]
+name = "PruferLimit"
+
+[[lean_lib]]
+name = "RationalDiagonal"
+
+[[lean_lib]]
+name = "RationalReduction"
+
+[[lean_lib]]
+name = "TowerCardinality"
+
+[[lean_lib]]
+name = "TowerCyclicExistence"
+
+[[lean_lib]]
+name = "TowerCyclicMultiplicity"
+
+[[lean_lib]]
+name = "TowerIteration"
+
+[[lean_lib]]
+name = "TowerReflection"

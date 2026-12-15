@@ -1,0 +1,46 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+'ArithmeticJet.LocalizedModel.polynomial_frobenius_power_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithmeticJet.LocalizedModel.localized_iterated_power_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithmeticJet.LocalizedModel.localized_reflection_subgroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.LocalizedModel.all_residue_powers_survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.LocalizedModel.localized_zero_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.LocalizedModel.polynomial_zero_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.LocalizedModel.polynomial_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.FirstLayer.rational_first_layer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.FirstLayer.paper_first_layer_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.Determinant.firstLayer_det_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.Determinant.paper_determinant_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.Determinant.paper_first_layer_finite_linear_reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithmeticJet.Determinant.paper_determinant_prime_field_reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithmeticJet.LocalizedModel.paper_exact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.LocalizedModel.paper_shift_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.LocalizedModel.paper_lower_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.LocalizedModel.paper_torsionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.FirstLayer.paper_Q_finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.FirstLayer.paper_cyclic_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.LocalizedModel.rational_diagonal_exact_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithmeticJet.LocalizedModel.paper_diagonal_cyclic_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.LocalizedModel.diagQStep_is_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.LocalizedModel.paper_diagonal_direct_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.FirstLayer.paper_swap_tower_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticJet.LocalizedModel.card_boundedPolynomialSolutionClasses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Python check:
+p=2, m=(inf,), degree<=6, checked=128, counts=[128, 23, 11, 8, 8]
+p=2, m=(2,), degree<=6, checked=128, counts=[128, 23, 7, 3, 2]
+p=3, m=(inf,), degree<=5, checked=729, counts=[729, 25, 13, 13]
+p=3, m=(2,), degree<=5, checked=729, counts=[729, 25, 5, 3]
+p=2, m=(2, 3), degree<=3, checked=1024, counts=[1024, 23, 7, 3, 2]
+p=2, m=(2, inf), degree<=3, checked=1024, counts=[1024, 23, 7, 5, 5]
